@@ -1,1 +1,1 @@
-hm
+Join our [Discord server](https://discord.gg/ah7TKgQQ5J)!
