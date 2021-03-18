@@ -61,7 +61,7 @@ It would look like this:
 
 When adding multiple commands, remember to have a comma at the end of every line to separate them:
 
-    ...
+    public static CommandChoices <YourGameModeName> = new CommandChoices(new List<Command>()
     {
         _exit,
         _load,
@@ -105,5 +105,59 @@ Going through the parameters one at a time, what we just entered was as follows:
 
 If you want more information on these parameters, please see the [Documentation](https://github.com/Panadero1/RPG-Engine/wiki/Documentation) page
 
+To add this new command to your game mode, put it in your CommandChoices List at the bottom
+
+    public static CommandChoices JumpyGame = new CommandChoices(new List<Command>()
+    {
+        _exit,
+        _load,
+        _save,
+        _jump
+    });
+
+Now let's code that jump. The example below is how I would write it.
+For help on how to code with this engine, visit the [Documentation](https://github.com/Panadero1/RPG-Engine/wiki/Documentation) page
+
+    private static void Jump(string[] parameters)
+    {
+        if (CommandInterpretation.InterpretDirection(parameters[0], out Coord direction))
+        {
+            World.LoadedLevel.Grid.MoveContents(World.Player.Contents, new Coord(direction.X * 2, direction.Y * 2));
+        }
+    }
+
 ## Step 4. Adding your Main() function and loop
+
+Good news! You've added all you need to in the Data\\GameModeCommands.cs file.
+
+We are now moving on to the Game\\Game.cs file, where we are adding a few quick things
+
+First things first, take a look at the line that looks like this:
+
+    public static Dictionary<string, (Action action, CommandChoices commands)> GameModes = new Dictionary<string, (Action, CommandChoices)>()
+    {
+        ...
+    }
+
+Don't worry about what this means if you don't understand it; all we need to do is add an entry to this Dictionary to get our game mode onto the screen
+
+This dictionary is simply telling the game what to display at the start and what to run when the user selects a specific option.
+
+To add your gamemode to this, you need to make a new line in the brackets (please put this above the "exit" one)
+
+You'll format the new line like this:
+
+    { Name, (MainFunction, GameModeCommands.YourCommandChoices) }
+
+1. Name is where you'll enter the name that will be displayed 
+2. Unless you want to have some specific way that the game runs, you can just reference GameEngine for your Main function.
+    1. If you want to make changes to how the game runs, don't edit GameEngine; instead, make your own function and put it instead of GameEngine
+3. GameModeCommands.YourCommandChoices is whatever you named the list of commands you made earlier
+
+If you want to make a custom function as your Main function to run instead of GameEngine, just copy from GameEngine and tweak what you want to tweak. You can ask for help in our discord (linked in footer)
+
 # Test it!
+
+Build and run your program and you should see it listed as one of the options on the title screen
+
+Feel super proud of your work? Make a pull request and if I like it enough I'll include it with the main game!! :)
