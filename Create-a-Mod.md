@@ -2,6 +2,7 @@
 
 > ###### Before we start this tutorial, I want to specify that this tutorial is specifically for adding a custom gamemode into the main title screen. It will be listed as an option when the game is first launched.
 > ###### For this tutorial, every time you see the word 'mod', know that I am referring to 'game mode'
+> ###### If you want to completely change how the game runs, you'll have to make a branch or a fork
 
 # Intro
 
@@ -147,7 +148,7 @@ To add your gamemode to this, you need to make a new line in the brackets (pleas
 
 You'll format the new line like this:
 
-    { Name, (MainFunction, GameModeCommands.YourCommandChoices) }
+    { Name, (MainFunction, GameModeCommands.YourCommandChoices) },
 
 1. Name is where you'll enter the name that will be displayed 
 2. Unless you want to have some specific way that the game runs, you can just reference GameEngine for your Main function.
