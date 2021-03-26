@@ -5,4 +5,4 @@ Here are the current pages of the wiki:
 - [Documentation](https://github.com/Panadero1/RPG-Engine/wiki/Documentation)
 - [Formatting Guidelines](https://github.com/Panadero1/RPG-Engine/wiki/Formatting-Guidelines)
 - [Level Editor Tutorial](https://github.com/Panadero1/RPG-Engine/wiki/Level-Editor-Tutorial)
-
+- [Tags](https://github.com/Panadero1/RPG-Engine/wiki/Tags)
